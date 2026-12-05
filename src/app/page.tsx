@@ -34,7 +34,7 @@ export default function Home() {
           </div>
           <figure className={styles.portrait}>
             <div className={styles.portraitImage}>
-              <Image src="/work/kishan.webp" alt="Kishan Patel" fill preload sizes="(max-width: 680px) 90vw, 360px" />
+              <Image src="/work/kishan-portrait.webp" alt="Kishan Patel" fill preload sizes="(max-width: 680px) 90vw, 360px" />
             </div>
             <figcaption><span>{profile.name}</span><span>{profile.location}</span></figcaption>
           </figure>
