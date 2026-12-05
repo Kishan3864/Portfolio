@@ -198,8 +198,8 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="relative py-28 overflow-hidden">
-      <div className="blob-orb w-96 h-96 bg-[#ffd0ab] -left-40 top-20" />
-      <div className="blob-orb w-72 h-72 bg-[#c8e6df] -right-20 bottom-20" />
+      <div className="blob-orb w-96 h-96 bg-[#e1ebd3] -left-40 top-20" />
+      <div className="blob-orb w-72 h-72 bg-[#d7e8d5] -right-20 bottom-20" />
 
       <div className="max-w-6xl mx-auto px-6" ref={ref}>
         <motion.div
@@ -210,11 +210,10 @@ export default function ContactSection() {
         >
           <span className="section-label mb-4">Let&apos;s Connect</span>
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Get in <span className="italic text-[#c2410c] marker">touch.</span>
+            Get in <span className="italic text-[#42642b] marker">touch.</span>
           </h2>
           <p className="text-[#57534e] mt-4 max-w-lg text-lg">
-            Ready to start your next project? Let&apos;s discuss how I can help
-            you build something extraordinary.
+            Tell me which workflow you want to digitize, or ask for a guided demo of a project you saw here.
           </p>
         </motion.div>
 
@@ -229,13 +228,12 @@ export default function ContactSection() {
             <div>
               <h3 className="text-2xl font-bold mb-4">
                 Let&apos;s build something{" "}
-                <span className="italic text-[#c2410c]">great</span> together
+                <span className="italic text-[#42642b]">great</span> together
               </h3>
               <p className="text-[#57534e] leading-relaxed">
                 Whether you need a full-stack web application, an API system, a
                 SaaS product, or consulting on your .NET project — I&apos;m here
-                to help. With 6+ years of experience and {projectStats.total}+
-                live products of my own, I bring both technical depth and real product-shipping
+                to help. With 6+ years of experience and {projectStats.total} projects in this portfolio, I bring both technical depth and real product-shipping
                 experience to every engagement.
               </p>
             </div>
@@ -267,9 +265,9 @@ export default function ContactSection() {
                   transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
                   className="flex items-start gap-3 group"
                 >
-                  <Sparkles size={16} className="text-[#c2410c] mt-1 shrink-0" />
+                  <Sparkles size={16} className="text-[#42642b] mt-1 shrink-0" />
                   <div>
-                    <span className="font-semibold text-[#1c1917] group-hover:text-[#c2410c] transition-colors">
+                    <span className="font-semibold text-[#1c1917] group-hover:text-[#42642b] transition-colors">
                       {service.title}
                     </span>
                     <span className="text-[#78716c] text-sm block">
@@ -294,7 +292,7 @@ export default function ContactSection() {
                     whileTap={{ scale: 0.95 }}
                     className="chip flex items-center gap-2 px-5 py-3 font-semibold text-[#1c1917]"
                   >
-                    <span className="text-[#c2410c]">{link.icon}</span>
+                    <span className="text-[#42642b]">{link.icon}</span>
                     {link.name}
                     <ArrowUpRight size={14} />
                   </motion.a>
@@ -350,11 +348,11 @@ export default function ContactSection() {
                   <h3 className="text-2xl font-bold mb-3">
                     {status === "success" ? (
                       <>
-                        Message <span className="italic text-[#c2410c]">received.</span>
+                        Message <span className="italic text-[#42642b]">received.</span>
                       </>
                     ) : (
                       <>
-                        Already <span className="italic text-[#c2410c]">in my inbox.</span>
+                        Already <span className="italic text-[#42642b]">in my inbox.</span>
                       </>
                     )}
                   </h3>
@@ -386,7 +384,7 @@ export default function ContactSection() {
                   className="relative"
                 >
                   {/* Folder tab heading that sits on the card's top edge */}
-                  <div className="btn-shape absolute -top-5 left-6 z-10 flex items-center gap-2 px-5 py-2.5 bg-[#1c1917] text-[#fffdf7] border-[1.5px] border-[#1c1917] shadow-[3px_3px_0_#e4580b]">
+                  <div className="btn-shape absolute -top-5 left-6 z-10 flex items-center gap-2 px-5 py-2.5 bg-[#1c1917] text-[#fffdf7] border-[1.5px] border-[#1c1917] shadow-[3px_3px_0_#4a662f]">
                     <MessageSquare size={16} />
                     <h3 className="text-sm font-bold text-[#fffdf7]">
                       Send me a message
@@ -401,7 +399,7 @@ export default function ContactSection() {
                           className={`${fieldRow} ${
                             fieldErrors.name
                               ? "border-[#b91c1c]"
-                              : "border-[#1c1917] focus-within:border-[#e4580b]"
+                              : "border-[#1c1917] focus-within:border-[#4a662f]"
                           }`}
                         >
                           <User size={16} className="shrink-0 text-[#a8a29e]" />
@@ -425,7 +423,7 @@ export default function ContactSection() {
                           className={`${fieldRow} ${
                             fieldErrors.email
                               ? "border-[#b91c1c]"
-                              : "border-[#1c1917] focus-within:border-[#e4580b]"
+                              : "border-[#1c1917] focus-within:border-[#4a662f]"
                           }`}
                         >
                           <Mail size={16} className="shrink-0 text-[#a8a29e]" />
@@ -455,7 +453,7 @@ export default function ContactSection() {
                           className={`${fieldRow} ${
                             fieldErrors.phone
                               ? "border-[#b91c1c]"
-                              : "border-[#1c1917] focus-within:border-[#e4580b]"
+                              : "border-[#1c1917] focus-within:border-[#4a662f]"
                           }`}
                         >
                           <Phone size={16} className="shrink-0 text-[#a8a29e]" />
@@ -479,7 +477,7 @@ export default function ContactSection() {
                           className={`${fieldRow} items-start ${
                             fieldErrors.message
                               ? "border-[#b91c1c]"
-                              : "border-[#1c1917] focus-within:border-[#e4580b]"
+                              : "border-[#1c1917] focus-within:border-[#4a662f]"
                           }`}
                         >
                           <Pencil size={16} className="shrink-0 text-[#a8a29e] mt-1" />
@@ -535,7 +533,7 @@ export default function ContactSection() {
                           Your details stay private — never shared or sold
                         </span>
                         <span className="flex items-center gap-2">
-                          <Clock size={14} className="text-[#c2410c]" />
+                          <Clock size={14} className="text-[#42642b]" />
                           I personally reply within 24 hours
                         </span>
                       </div>

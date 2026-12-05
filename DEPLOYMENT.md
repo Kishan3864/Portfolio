@@ -109,3 +109,21 @@ curl -I https://kishanportfolio.tech            # 200
 pm2 logs kishanportfolio --lines 50             # runtime logs
 # submit the contact form once to confirm the DB write still works
 ```
+
+## Deploy this redesign
+
+From your local portfolio checkout, review and commit the redesign, then push to the existing `main` branch.
+
+```powershell
+git add src/app/page.tsx src/app/portfolio.module.css src/components/ProjectsSection.tsx src/components/ContactSection.tsx src/lib/projects.ts public/work SHOWCASE.md DEPLOYMENT.md
+git commit -m "Redesign portfolio and add project video showcase"
+git push origin main
+```
+
+With Actions configured, this deploys the standalone bundle and reloads PM2 as `flexyuser`. On the VPS, check the app after the workflow completes.
+
+```bash
+pm2 status kishanportfolio
+curl -fsSI https://kishanportfolio.tech/
+curl -fsSI https://kishanportfolio.tech/work/brighton-project-reel.mp4
+```

@@ -11,10 +11,7 @@ import {
   CalendarCheck,
 } from "lucide-react";
 
-// Every live deployment on the Hostinger VPS, verified against its real URL.
-// One record per project so the Projects section, footer and metadata always
-// agree on names, links and descriptions. Only projects that are actually live
-// belong here — when one goes down it is removed, not left in as "In Development".
+// Shared catalog for the portfolio, contact section and metadata.
 
 type IconType = ComponentType<{ size?: number | string; className?: string }>;
 
@@ -32,6 +29,8 @@ export interface Project {
   accent: string;
   status: "Live";
   featured?: boolean;
+  media?: string;
+  access?: "sign-in";
 }
 
 export const categoryLabels: Record<ProjectCategory | "all", string> = {
@@ -42,7 +41,115 @@ export const categoryLabels: Record<ProjectCategory | "all", string> = {
 };
 
 export const projects: Project[] = [
-  // ---------- Flagship SaaS products ----------
+  {
+    name: "Site ERP",
+    tagline: "Construction management from office to site",
+    url: "https://construction-erp-soft.web.app/login/",
+    host: "construction-erp-soft.web.app",
+    description: "A construction workspace that connects daily progress reports, labour attendance, drawings, materials and client billing. Site teams can work offline and sync when their connection is back.",
+    tags: ["Construction ERP", "Offline PWA", "Firebase Hosting"],
+    category: "platform",
+    icon: CalendarCheck,
+    accent: "#a96d00",
+    status: "Live",
+    media: "site-erp",
+    access: "sign-in",
+  },
+  {
+    name: "Shrinath Billing",
+    tagline: "GST invoices, inventory and collections",
+    url: "https://billingsoft.web.app/",
+    host: "billingsoft.web.app",
+    description: "A billing workspace that brings quotations, GST bills, payments, stock and expenses into one dashboard, with guided setup for new businesses.",
+    tags: ["GST Billing", "Inventory", "Firebase Hosting"],
+    category: "platform",
+    icon: FileText,
+    accent: "#5240df",
+    status: "Live",
+    media: "billing",
+    access: "sign-in",
+  },
+  {
+    name: "Jay Ambe Traders",
+    tagline: "Operations software for a scrap trader",
+    url: "https://jay-ambe-scrap.web.app/",
+    host: "jay-ambe-scrap.web.app",
+    description: "Tracks scrap purchases, sales invoices, stock by material and outstanding balances, with vouchers and reporting in one workspace.",
+    tags: ["Inventory", "Vouchers", "Firebase Hosting"],
+    category: "platform",
+    icon: FileText,
+    accent: "#8e283e",
+    status: "Live",
+    media: "jay-ambe",
+    access: "sign-in",
+  },
+  {
+    name: "FurniCraft",
+    tagline: "Workshop orders from site visit to delivery",
+    url: "https://furniture-webs.web.app/",
+    host: "furniture-webs.web.app",
+    description: "A furniture workshop dashboard for orders, site visits, worker assignments, production progress, deliveries and collections, with English and Hinglish options.",
+    tags: ["Workshop Management", "Order Tracking", "Firebase Hosting"],
+    category: "platform",
+    icon: CalendarCheck,
+    accent: "#8d542c",
+    status: "Live",
+    media: "furnicraft",
+    access: "sign-in",
+  },
+  {
+    name: "KalaDori Textile",
+    tagline: "Handwoven textiles storefront",
+    url: "https://kaladori.empireevent.org/",
+    host: "kaladori.empireevent.org",
+    description: "A storefront for an Indian textile label, presenting handwoven sarees, kurtis and scarves through a collection-led catalog.",
+    tags: ["E-commerce", "Textiles", "Product Catalog"],
+    category: "client",
+    icon: ShoppingCart,
+    accent: "#b35c4c",
+    status: "Live",
+    media: "kaladori",
+  },
+  {
+    name: "Khemka Auto Spares",
+    tagline: "Two-wheeler parts catalog",
+    url: "https://twowheeler-11.web.app/",
+    host: "twowheeler-11.web.app",
+    description: "A storefront for two-wheeler spares, from brake pads and chain kits to tyres and batteries, with parts organized around major vehicle brands.",
+    tags: ["Automotive", "Product Catalog", "Firebase Hosting"],
+    category: "client",
+    icon: ShoppingCart,
+    accent: "#305aa2",
+    status: "Live",
+    media: "two-wheeler",
+  },
+  {
+    name: "Giri Cement Agency",
+    tagline: "Building materials catalog and daily cement rates",
+    url: "https://hardware-store-brighton.web.app/",
+    host: "hardware-store-brighton.web.app",
+    description: "A hardware storefront for paints, cement, steel and supplies, with product categories, daily cement rates and a WhatsApp inquiry path.",
+    tags: ["Retail", "Daily Rates", "Firebase Hosting"],
+    category: "client",
+    icon: ShoppingCart,
+    accent: "#b55815",
+    status: "Live",
+    media: "hardware",
+  },
+  {
+    name: "Shree Rajadhiraj Car Bazar",
+    tagline: "Used-car discovery and test-drive inquiries",
+    url: "https://cardealer-11.web.app/",
+    host: "cardealer-11.web.app",
+    description: "A dealership website for browsing used cars by brand, budget and body type, with inventory details and a direct inquiry path for test drives.",
+    tags: ["Automotive", "Inventory Search", "Firebase Hosting"],
+    category: "client",
+    icon: MapPin,
+    accent: "#af263d",
+    status: "Live",
+    media: "car-dealer",
+  },
+
   {
     name: "FlexyPdf",
     tagline: "140+ free online PDF, image & developer tools",
