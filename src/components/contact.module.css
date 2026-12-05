@@ -1,0 +1,77 @@
+.contact { padding-block: 0 clamp(52px, 7vw, 95px); background: #f8f8f1; }
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(23px, 5vw, 65px);
+  padding: clamp(20px, 4vw, 52px);
+  border: 1px solid #3d5139;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 4% 2%, #354931, transparent 66%), #1b271e;
+  color: #f4f6ed;
+}
+.eyebrow { margin-bottom: 11px; color: #d3e8bd; font: 650 11px/1.5 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.intro h2 { font-size: clamp(2.5rem, 5.5vw, 5.25rem); font-weight: 515; line-height: .96; letter-spacing: -.067em; }
+.intro h2 em { display: block; color: #d5ebbc; font-weight: 450; }
+.intro > p:not(.eyebrow) { max-width: 43ch; margin-top: 18px; color: #d6e0d0; font-size: 15px; line-height: 1.65; }
+.email { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin-top: 29px; padding: 10px 11px; border: 1px solid #5a6b54; border-radius: 8px; }
+.email > svg { flex-shrink: 0; color: #d5ebbc; }
+.email span { min-width: 0; }
+.email small, .email strong { display: block; }
+.email small { color: #c6d5bf; font-size: 11px; }
+.email strong { overflow-wrap: anywhere; font-size: 13px; font-weight: 650; }
+.email:hover { background: #334530; }
+
+.formPanel {
+  min-width: 0;
+  padding: clamp(17px, 3.2vw, 34px);
+  border: 1px solid #e3e7dc;
+  border-radius: 11px;
+  background: #fbfcf7;
+  color: #1a2218;
+  box-shadow: 0 14px 35px #101b1233;
+}
+.formPanel h3 { font-size: clamp(25px, 3vw, 37px); line-height: 1.05; letter-spacing: -.047em; font-weight: 530; }
+.formHeading { margin-bottom: 17px; }
+.formHeading p, .confirmation p { margin-top: 6px; color: #535e50; font-size: 13px; }
+.formFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.field label { display: block; margin-bottom: 5px; color: #303e2d; font-size: 13px; font-weight: 670; }
+.field input, .field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 10px 11px;
+  border: 1px solid #cbd4c6;
+  border-radius: 6px;
+  background: #f4f7f0;
+  color: #1a2218;
+  font-size: 16px;
+}
+.field input::placeholder, .field textarea::placeholder { color: #657161; font-size: 14px; }
+.field textarea { resize: vertical; }
+.field :is(input, textarea)[aria-invalid="true"] { border-color: #aa3933; }
+.fullField { grid-column: 1 / -1; }
+.error { margin-top: 4px; color: #9a2924; font-size: 12px; }
+.formError { margin-top: 12px; padding: 8px 10px; border-radius: 6px; background: #f8e9e5; color: #852d29; font-size: 13px; }
+.submit { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; gap: 9px; margin-top: 16px; padding-inline: 12px; border-radius: 6px; background: #2b4229; color: #f2f9eb; font-size: 14px; font-weight: 700; cursor: pointer; }
+.submit:hover { background: #354f32; }
+.submit:disabled { opacity: .68; cursor: progress; }
+.confirmation { padding-block: clamp(30px, 5vw, 62px); }
+.confirmation > svg { margin-bottom: 12px; color: #42663a; }
+.confirmation p { font-size: 15px; }
+.confirmation a { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: #395631; font-size: 14px; font-weight: 700; }
+.confirmation a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.spinner { animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 850px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .email { margin-top: 17px; }
+}
+@media (max-width: 540px) {
+  .formFields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
