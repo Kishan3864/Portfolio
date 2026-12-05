@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { ProjectSlug } from "@/lib/project-case-studies";
 import {
   FileText,
   MapPin,
@@ -29,7 +30,7 @@ export interface Project {
   accent: string;
   status: "Live" | "Archived";
   featured?: boolean;
-  screenshot: string;
+  slug: ProjectSlug;
   access?: "sign-in";
 }
 
@@ -52,7 +53,7 @@ export const projects: Project[] = [
     icon: ShoppingCart,
     accent: "#b35c4c",
     status: "Live",
-    screenshot: "kaladori",
+    slug: "kaladori",
   },
   {
     name: "Site ERP",
@@ -65,7 +66,7 @@ export const projects: Project[] = [
     icon: CalendarCheck,
     accent: "#a96d00",
     status: "Live",
-    screenshot: "site-erp",
+    slug: "site-erp",
     access: "sign-in",
   },
   {
@@ -79,7 +80,7 @@ export const projects: Project[] = [
     icon: FileText,
     accent: "#5240df",
     status: "Live",
-    screenshot: "billing",
+    slug: "billing",
     access: "sign-in",
   },
   {
@@ -93,7 +94,7 @@ export const projects: Project[] = [
     icon: FileText,
     accent: "#8e283e",
     status: "Live",
-    screenshot: "jay-ambe",
+    slug: "jay-ambe",
     access: "sign-in",
   },
   {
@@ -107,7 +108,7 @@ export const projects: Project[] = [
     icon: CalendarCheck,
     accent: "#8d542c",
     status: "Live",
-    screenshot: "furnicraft",
+    slug: "furnicraft",
     access: "sign-in",
   },
   {
@@ -121,7 +122,7 @@ export const projects: Project[] = [
     icon: ShoppingCart,
     accent: "#305aa2",
     status: "Live",
-    screenshot: "two-wheeler",
+    slug: "two-wheeler",
   },
   {
     name: "Giri Cement Agency",
@@ -134,7 +135,7 @@ export const projects: Project[] = [
     icon: ShoppingCart,
     accent: "#b55815",
     status: "Live",
-    screenshot: "hardware",
+    slug: "hardware",
   },
   {
     name: "Shree Rajadhiraj Car Bazar",
@@ -147,22 +148,22 @@ export const projects: Project[] = [
     icon: MapPin,
     accent: "#af263d",
     status: "Live",
-    screenshot: "car-dealer",
+    slug: "car-dealer",
   },
 
   {
     name: "FlexyPdf",
-    tagline: "140+ free online PDF, image & developer tools",
+    tagline: "Free online PDF, image & developer tools",
     url: "https://flexypdf.com",
     host: "flexypdf.com",
     description:
-      "A privacy-first toolbox of 140+ browser-based utilities — PDF editing, conversion, merging and compression, image tools with AI upscaling, code formatters, SEO helpers and calculators. Files are processed locally in the browser, with no uploads and no account required.",
-    tags: ["Next.js", "Client-side Processing", "SEO", "140+ Tools"],
+      "A toolbox for PDF editing, conversion, merging and compression, image utilities, code formatting, SEO and everyday calculations. File tools process inputs in the browser and require no account.",
+    tags: ["Next.js", "Client-side Processing", "SEO"],
     category: "product",
     icon: FileText,
     accent: "#4338ca",
     status: "Live",
-    screenshot: "flexypdf",
+    slug: "flexypdf",
     featured: true,
   },
 
@@ -178,7 +179,7 @@ export const projects: Project[] = [
     icon: ShoppingCart,
     accent: "#0e7466",
     status: "Archived",
-    screenshot: "weekendcart",
+    slug: "weekendcart",
   },
 
   // ---------- Platforms & dashboards ----------
@@ -194,7 +195,7 @@ export const projects: Project[] = [
     icon: MapPin,
     accent: "#0369a1",
     status: "Live",
-    screenshot: "leadpin",
+    slug: "leadpin",
     access: "sign-in",
   },
   {
@@ -209,7 +210,7 @@ export const projects: Project[] = [
     icon: Users,
     accent: "#1d4ed8",
     status: "Live",
-    screenshot: "recruitment",
+    slug: "recruitment",
     featured: true,
   },
   {
@@ -224,7 +225,7 @@ export const projects: Project[] = [
     icon: Rocket,
     accent: "#be123c",
     status: "Live",
-    screenshot: "upward",
+    slug: "upward",
     featured: true,
   },
 
@@ -240,7 +241,7 @@ export const projects: Project[] = [
     icon: CalendarCheck,
     accent: "#7c3aed",
     status: "Live",
-    screenshot: "eventerp",
+    slug: "eventerp",
     access: "sign-in",
   },
 
@@ -258,7 +259,7 @@ export const projects: Project[] = [
     icon: Sparkles,
     accent: "#a21caf",
     status: "Live",
-    screenshot: "empire-event",
+    slug: "empire-event",
   },
   {
     name: "Martin's Tavern",
@@ -272,7 +273,7 @@ export const projects: Project[] = [
     icon: Utensils,
     accent: "#92400e",
     status: "Live",
-    screenshot: "martins-tavern",
+    slug: "martins-tavern",
   },
   {
     name: "Nassif 50th Anniversary",
@@ -286,7 +287,7 @@ export const projects: Project[] = [
     icon: Heart,
     accent: "#b91c1c",
     status: "Archived",
-    screenshot: "nassif",
+    slug: "nassif",
   },
 ];
 

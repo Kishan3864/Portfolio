@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import { categoryLabels, projects, type Project, type ProjectCategory } from "@/lib/projects";
 import styles from "@/app/portfolio.module.css";
@@ -9,46 +10,38 @@ import styles from "@/app/portfolio.module.css";
 const filters = ["all", "platform", "client", "product"] as const;
 
 function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
-  const screenshot = `/work/screenshots/${project.screenshot}.webp`;
+  const screenshot = `/work/screenshots/${project.slug}.webp`;
   const archived = project.status === "Archived";
 
   return (
     <article className={featured ? `${styles.project} ${styles.featuredProject}` : styles.project}>
-      <a href={screenshot} className={styles.screenshot} target="_blank" rel="noopener noreferrer"
-         aria-label={`Open full screenshot of ${project.name} in a new tab`}>
-        <Image
-          src={screenshot}
-          alt=""
-          fill
-          sizes={featured
-            ? "(max-width: 760px) 94vw, (max-width: 1280px) 62vw, 760px"
-            : "(max-width: 760px) 94vw, (max-width: 1280px) 46vw, 590px"}
-        />
-      </a>
-      <div className={styles.cardBody}>
-        <p className={styles.cardCategory}>
-          {categoryLabels[project.category]}{archived && " · Archive"}
-        </p>
-        <h3>{project.name}</h3>
-        <p className={styles.tagline}>{project.tagline}</p>
-        <p className={styles.description}>{project.description}</p>
-        <ul className={styles.tags} aria-label="Project features">
-          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-        </ul>
-        <div className={styles.cardFooter}>
-          {archived ? (
-            <a className={styles.textLink} href={screenshot} target="_blank" rel="noopener noreferrer"
-               aria-label={`Open archived screenshot of ${project.name} in a new tab`}>
-              Archived screenshot <ArrowUpRight size={16} />
-            </a>
-          ) : (
-            <a className={styles.textLink} href={project.url} target="_blank" rel="noopener noreferrer"
-               aria-label={`Open ${project.name} in a new tab`}>
-              {project.access ? "Open sign-in page" : "Visit website"} <ArrowUpRight size={16} />
-            </a>
-          )}
+      <Link className={styles.projectLink} href={`/projects/${project.slug}`}
+            aria-label={`Read the ${project.name} case study`}>
+        <div className={styles.screenshot}>
+          <Image
+            src={screenshot}
+            alt=""
+            fill
+            sizes={featured
+              ? "(max-width: 760px) 94vw, (max-width: 1280px) 62vw, 760px"
+              : "(max-width: 760px) 94vw, (max-width: 1280px) 46vw, 590px"}
+          />
         </div>
-      </div>
+        <div className={styles.cardBody}>
+          <p className={styles.cardCategory}>
+            {categoryLabels[project.category]}{archived && " · Archive"}
+          </p>
+          <h3>{project.name}</h3>
+          <p className={styles.tagline}>{project.tagline}</p>
+          <p className={styles.description}>{project.description}</p>
+          <ul className={styles.tags} aria-label="Project features">
+            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+          <div className={styles.cardFooter}>
+            <span className={styles.textLink}>Read case study <ArrowUpRight size={16} aria-hidden="true" /></span>
+          </div>
+        </div>
+      </Link>
     </article>
   );
 }
