@@ -12,8 +12,9 @@ My portfolio includes construction reporting and attendance, scrap purchases and
 
 Send me a message with your industry, the tasks you want to manage, who will use the software, and whether you need deployment. I’ll use those details to define the scope and milestones with you.
 
-**Portfolio video**  
-[Brighton Solution project reel](public/work/brighton-project-reel.mp4) · 48 seconds · MP4 · silent. The reel includes project names and on-screen feature summaries. Individual clips are in [public/work](public/work).
+**Portfolio images**
+
+[Project screenshots](public/work/screenshots) show the complete website screen. The files are suitable for project listings and for linking to the full image.
 
 ## Brighton Solution work section
 
@@ -37,4 +38,4 @@ We build operational software and customer-facing storefronts, from site reporti
 **Call to action**  
 Tell us which workflow you want to digitize.
 
-Use the video reel above and link the case studies to the [portfolio project gallery](https://kishanportfolio.tech/#projects) after deploying it. For projects that run locally or behind sign-in, use a screenshot preview or a video recorded with sample data and offer a guided demo by appointment.
+Use the screenshots above and link the case studies to the [portfolio project gallery](https://kishanportfolio.tech/#projects). For sign-in projects, the gallery includes the public sign-in screen or a screenshot of the public demo.

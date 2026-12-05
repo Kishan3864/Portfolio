@@ -115,8 +115,8 @@ pm2 logs kishanportfolio --lines 50             # runtime logs
 From your local portfolio checkout, review and commit the redesign, then push to the existing `main` branch.
 
 ```powershell
-git add src/app/page.tsx src/app/portfolio.module.css src/components/ProjectsSection.tsx src/components/ContactSection.tsx src/lib/projects.ts public/work SHOWCASE.md DEPLOYMENT.md
-git commit -m "Redesign portfolio and add project video showcase"
+git add src/app/page.tsx src/app/layout.tsx src/app/portfolio.module.css src/components/ProjectsSection.tsx src/components/ContactSection.tsx src/lib/projects.ts public/work SHOWCASE.md DEPLOYMENT.md
+git commit -m "Redesign portfolio project gallery"
 git push origin main
 ```
 
@@ -125,5 +125,5 @@ With Actions configured, this deploys the standalone bundle and reloads PM2 as `
 ```bash
 pm2 status kishanportfolio
 curl -fsSI https://kishanportfolio.tech/
-curl -fsSI https://kishanportfolio.tech/work/brighton-project-reel.mp4
+curl -fsSI https://kishanportfolio.tech/work/screenshots/kaladori.webp
 ```

@@ -27,9 +27,9 @@ export interface Project {
   category: ProjectCategory;
   icon: IconType;
   accent: string;
-  status: "Live";
+  status: "Live" | "Archived";
   featured?: boolean;
-  media?: string;
+  screenshot: string;
   access?: "sign-in";
 }
 
@@ -42,6 +42,19 @@ export const categoryLabels: Record<ProjectCategory | "all", string> = {
 
 export const projects: Project[] = [
   {
+    name: "KalaDori Textile",
+    tagline: "Handwoven textiles storefront",
+    url: "https://kaladori.empireevent.org/",
+    host: "kaladori.empireevent.org",
+    description: "A storefront for an Indian textile label, presenting handwoven sarees, kurtis and scarves through a collection-led catalog.",
+    tags: ["E-commerce", "Textiles", "Product Catalog"],
+    category: "client",
+    icon: ShoppingCart,
+    accent: "#b35c4c",
+    status: "Live",
+    screenshot: "kaladori",
+  },
+  {
     name: "Site ERP",
     tagline: "Construction management from office to site",
     url: "https://construction-erp-soft.web.app/login/",
@@ -52,7 +65,7 @@ export const projects: Project[] = [
     icon: CalendarCheck,
     accent: "#a96d00",
     status: "Live",
-    media: "site-erp",
+    screenshot: "site-erp",
     access: "sign-in",
   },
   {
@@ -66,7 +79,7 @@ export const projects: Project[] = [
     icon: FileText,
     accent: "#5240df",
     status: "Live",
-    media: "billing",
+    screenshot: "billing",
     access: "sign-in",
   },
   {
@@ -80,7 +93,7 @@ export const projects: Project[] = [
     icon: FileText,
     accent: "#8e283e",
     status: "Live",
-    media: "jay-ambe",
+    screenshot: "jay-ambe",
     access: "sign-in",
   },
   {
@@ -94,21 +107,8 @@ export const projects: Project[] = [
     icon: CalendarCheck,
     accent: "#8d542c",
     status: "Live",
-    media: "furnicraft",
+    screenshot: "furnicraft",
     access: "sign-in",
-  },
-  {
-    name: "KalaDori Textile",
-    tagline: "Handwoven textiles storefront",
-    url: "https://kaladori.empireevent.org/",
-    host: "kaladori.empireevent.org",
-    description: "A storefront for an Indian textile label, presenting handwoven sarees, kurtis and scarves through a collection-led catalog.",
-    tags: ["E-commerce", "Textiles", "Product Catalog"],
-    category: "client",
-    icon: ShoppingCart,
-    accent: "#b35c4c",
-    status: "Live",
-    media: "kaladori",
   },
   {
     name: "Khemka Auto Spares",
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     icon: ShoppingCart,
     accent: "#305aa2",
     status: "Live",
-    media: "two-wheeler",
+    screenshot: "two-wheeler",
   },
   {
     name: "Giri Cement Agency",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     icon: ShoppingCart,
     accent: "#b55815",
     status: "Live",
-    media: "hardware",
+    screenshot: "hardware",
   },
   {
     name: "Shree Rajadhiraj Car Bazar",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     icon: MapPin,
     accent: "#af263d",
     status: "Live",
-    media: "car-dealer",
+    screenshot: "car-dealer",
   },
 
   {
@@ -162,6 +162,7 @@ export const projects: Project[] = [
     icon: FileText,
     accent: "#4338ca",
     status: "Live",
+    screenshot: "flexypdf",
     featured: true,
   },
 
@@ -176,7 +177,8 @@ export const projects: Project[] = [
     category: "product",
     icon: ShoppingCart,
     accent: "#0e7466",
-    status: "Live",
+    status: "Archived",
+    screenshot: "weekendcart",
   },
 
   // ---------- Platforms & dashboards ----------
@@ -192,6 +194,8 @@ export const projects: Project[] = [
     icon: MapPin,
     accent: "#0369a1",
     status: "Live",
+    screenshot: "leadpin",
+    access: "sign-in",
   },
   {
     name: "Recruitment Suite",
@@ -205,6 +209,7 @@ export const projects: Project[] = [
     icon: Users,
     accent: "#1d4ed8",
     status: "Live",
+    screenshot: "recruitment",
     featured: true,
   },
   {
@@ -219,6 +224,7 @@ export const projects: Project[] = [
     icon: Rocket,
     accent: "#be123c",
     status: "Live",
+    screenshot: "upward",
     featured: true,
   },
 
@@ -234,6 +240,8 @@ export const projects: Project[] = [
     icon: CalendarCheck,
     accent: "#7c3aed",
     status: "Live",
+    screenshot: "eventerp",
+    access: "sign-in",
   },
 
   // ---------- Client websites ----------
@@ -250,6 +258,7 @@ export const projects: Project[] = [
     icon: Sparkles,
     accent: "#a21caf",
     status: "Live",
+    screenshot: "empire-event",
   },
   {
     name: "Martin's Tavern",
@@ -263,6 +272,7 @@ export const projects: Project[] = [
     icon: Utensils,
     accent: "#92400e",
     status: "Live",
+    screenshot: "martins-tavern",
   },
   {
     name: "Nassif 50th Anniversary",
@@ -275,7 +285,8 @@ export const projects: Project[] = [
     category: "client",
     icon: Heart,
     accent: "#b91c1c",
-    status: "Live",
+    status: "Archived",
+    screenshot: "nassif",
   },
 ];
 

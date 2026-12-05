@@ -43,7 +43,7 @@ export default function Home() {
         <div className={`${styles.wrap} ${styles.stats}`}>
           <div><strong>{projectStats.total}</strong><span>Projects in the portfolio</span></div>
           <div><strong>{profile.experienceYears} years</strong><span>Development experience</span></div>
-          <div><strong>Firebase &amp; VPS</strong><span>Production deployment</span></div>
+          <div><strong>Cloud hosting</strong><span>Firebase &amp; VPS</span></div>
         </div>
 
         <ProjectsSection />

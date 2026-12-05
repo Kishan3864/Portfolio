@@ -25,7 +25,7 @@ const fraunces = Fraunces({
 });
 
 // Shared blurb — the count and the flagship names both follow the projects data.
-const blurb = `6+ years experienced .NET Developer and Full Stack Engineer. Builder of ${projectCountLabel} live products & platforms including ${flagshipNames}.`;
+const blurb = `6+ years experienced .NET Developer and Full Stack Engineer. Builder of ${projectCountLabel} products & platforms including ${flagshipNames}.`;
 
 export const metadata: Metadata = {
   title: "Kishan Patel | .NET Developer & Product Builder",
