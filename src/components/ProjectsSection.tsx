@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -14,18 +14,21 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
   const archived = project.status === "Archived";
 
   return (
-    <article className={featured ? `${styles.project} ${styles.featuredProject}` : styles.project}>
+    <article className={featured ? `${styles.project} ${styles.featuredProject}` : styles.project}
+             style={{ "--project-accent": project.accent } as CSSProperties}>
       <Link className={styles.projectLink} href={`/projects/${project.slug}`}
             aria-label={`Read the ${project.name} case study`}>
-        <div className={styles.screenshot}>
-          <Image
-            src={screenshot}
-            alt=""
-            fill
-            sizes={featured
-              ? "(max-width: 760px) 94vw, (max-width: 1280px) 62vw, 760px"
-              : "(max-width: 760px) 94vw, (max-width: 1280px) 46vw, 590px"}
-          />
+        <div className={styles.artwork}>
+          <div className={styles.screenshot}>
+            <Image
+              src={screenshot}
+              alt=""
+              fill
+              sizes={featured
+                ? "(max-width: 760px) 94vw, (max-width: 1280px) 62vw, 760px"
+                : "(max-width: 760px) 94vw, (max-width: 1280px) 46vw, 590px"}
+            />
+          </div>
         </div>
         <div className={styles.cardBody}>
           <p className={styles.cardCategory}>
@@ -33,13 +36,9 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
           </p>
           <h3>{project.name}</h3>
           <p className={styles.tagline}>{project.tagline}</p>
-          <p className={styles.description}>{project.description}</p>
-          <ul className={styles.tags} aria-label="Project features">
-            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-          </ul>
-          <div className={styles.cardFooter}>
-            <span className={styles.textLink}>Read case study <ArrowUpRight size={16} aria-hidden="true" /></span>
-          </div>
+          {featured && <p className={styles.description}>{project.description}</p>}
+          <span className={styles.projectArrow}><ArrowUpRight size={20} aria-hidden="true" /></span>
+          {featured && <span className={styles.featureAction}>Read case study <ArrowUpRight size={15} aria-hidden="true" /></span>}
         </div>
       </Link>
     </article>
@@ -60,8 +59,8 @@ export default function ProjectsSection() {
     <section id="projects" className={styles.work} aria-labelledby="work-title">
       <div className={styles.wrap}>
         <div className={styles.sectionIntro}>
-          <h2 id="work-title">Selected work<span>.</span></h2>
-          <p>Business platforms, online stores, and websites built for clients and customers.</p>
+          <h2 id="work-title">Selected work</h2>
+          <p>Custom business software, storefronts and digital products.</p>
         </div>
         <div className={styles.toolbar}>
           <div className={styles.filters} role="group" aria-label="Filter projects">
@@ -85,7 +84,7 @@ export default function ProjectsSection() {
         )}
         <div className={styles.cards}>
           {filtered.map((project, index) => (
-            <ProjectCard project={project} featured={showFeatured && index === 0} key={project.url} />
+            <ProjectCard project={project} featured={showFeatured && index === 0} key={project.slug} />
           ))}
         </div>
       </div>

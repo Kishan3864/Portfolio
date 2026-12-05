@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/lib/project-case-studies";
 import { categoryLabels, projects } from "@/lib/projects";
 import { profile } from "@/lib/profile";
@@ -60,11 +60,14 @@ export default async function ProjectPage({ params }: Props) {
             <ul className={styles.tags} aria-label="Project focus">
               {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
-            {!archived && (
-              <a className={portfolio.primary} href={project.url} target="_blank" rel="noopener noreferrer">
-                {project.access ? "Open sign-in page" : "Visit the website"} <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            )}
+            <div className={styles.actions}>
+              <a className={styles.primaryAction} href="#workflow">Explore the workflow <ArrowDown size={16} aria-hidden="true" /></a>
+              {!archived && (
+                <a className={styles.secondaryAction} href={project.url} target="_blank" rel="noopener noreferrer">
+                  {project.access ? "Open sign-in page" : "Visit the website"} <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
           <figure className={styles.figure}>
             <div className={styles.screenshot}>
@@ -83,45 +86,48 @@ export default async function ProjectPage({ params }: Props) {
         <div className={styles.body}>
           <div className={`${portfolio.wrap} ${styles.content}`}>
             <nav className={styles.contents} aria-label="On this page">
+              <p>On this page</p>
               <a href="#workflow">Workflow</a>
+              <a href="#example">Example scenario</a>
               <a href="#modules">Features &amp; modules</a>
               <a href="#approach">How I built it</a>
             </nav>
 
-            <section id="workflow" className={styles.section} aria-labelledby="workflow-title">
-              <div className={styles.sectionHeading}>
-                <h2 id="workflow-title">How it works</h2>
-                <p>The steps a user goes through, from getting started to completing the task.</p>
-              </div>
-              <ol className={styles.steps}>
-                {study.workflow.map(([title, detail], index) => (
-                  <li key={title}>
-                    <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <div><h3>{title}</h3><p>{detail}</p></div>
-                  </li>
-                ))}
-              </ol>
-              <aside className={styles.example} aria-labelledby="example-title">
-                <h3 id="example-title">Example scenario</h3>
-                <p>{study.example}</p>
-              </aside>
-            </section>
+            <div className={styles.chapters}>
+              <section id="workflow" className={styles.section} aria-labelledby="workflow-title">
+                <div className={styles.sectionHeading}>
+                  <h2 id="workflow-title">How it works</h2>
+                </div>
+                <ol className={styles.steps}>
+                  {study.workflow.map(([title, detail], index) => (
+                    <li key={title}>
+                      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                      <div><h3>{title}</h3><p>{detail}</p></div>
+                    </li>
+                  ))}
+                </ol>
+                <aside id="example" className={styles.example} aria-labelledby="example-title">
+                  <h3 id="example-title">Example scenario</h3>
+                  <p>{study.example}</p>
+                </aside>
+              </section>
 
-            <section id="modules" className={styles.section} aria-labelledby="modules-title">
-              <div className={styles.sectionHeading}>
-                <h2 id="modules-title">Features &amp; modules</h2>
-              </div>
-              <ul className={styles.modules}>
-                {study.modules.map(([name, detail]) => (
-                  <li key={name}><h3>{name}</h3><p>{detail}</p></li>
-                ))}
-              </ul>
-            </section>
+              <section id="modules" className={styles.section} aria-labelledby="modules-title">
+                <div className={styles.sectionHeading}>
+                  <h2 id="modules-title">Features &amp; modules</h2>
+                </div>
+                <ul className={styles.modules}>
+                  {study.modules.map(([name, detail]) => (
+                    <li key={name}><h3>{name}</h3><p>{detail}</p></li>
+                  ))}
+                </ul>
+              </section>
 
-            <section id="approach" className={styles.approach} aria-labelledby="approach-title">
-              <h2 id="approach-title">How I built it</h2>
-              <p>{study.approach}</p>
-            </section>
+              <section id="approach" className={styles.approach} aria-labelledby="approach-title">
+                <h2 id="approach-title">How I built it</h2>
+                <p>{study.approach}</p>
+              </section>
+            </div>
           </div>
         </div>
 
@@ -131,7 +137,8 @@ export default async function ProjectPage({ params }: Props) {
             {related.map((item) => (
               <li key={item.slug}>
                 <Link href={`/projects/${item.slug}`}>
-                  <span>{item.name}</span><ArrowUpRight size={18} aria-hidden="true" />
+                  <span><strong>{item.name}</strong><small>{item.tagline}</small></span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
               </li>
             ))}
